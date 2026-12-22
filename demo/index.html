@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUGGEDSYNC FIELD LAYER · Cloud Dynasty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cd-black: #030509;
+      --cd-midnight: #080F1D;
+      --cd-surface: #101827;
+      --cd-ivory: #F4F3EF;
+      --cd-muted: #929CAB;
+      --cd-silver: #D9E0E8;
+      --cd-platinum: #AAB7C8;
+      --cd-gold: #C8A96B;
+      --cd-blue: #315D91;
+      --cd-violet: #6550A0;
+      --cd-border: #252F3D;
+      --cd-radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", system-ui, sans-serif;
+      background: var(--cd-black);
+      color: var(--cd-ivory);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .hero {
+      padding: 48px 24px 32px;
+      border-bottom: 1px solid var(--cd-border);
+      background: linear-gradient(180deg, var(--cd-midnight) 0%, var(--cd-black) 100%);
+    }
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--cd-silver);
+    }
+    .hero .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cd-gold);
+      margin-top: 8px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin-top: 16px;
+      color: var(--cd-muted);
+      font-size: 0.95rem;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--cd-border);
+      background: var(--cd-surface);
+    }
+    .badge.online { border-color: #2d6a4f; color: #95d5b2; }
+    .badge.offline { border-color: #9b2226; color: #f4a261; }
+    .btn {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--cd-radius);
+      border: 1px solid var(--cd-platinum);
+      background: transparent;
+      color: var(--cd-silver);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn:hover {
+      background: rgba(200, 169, 107, 0.12);
+      border-color: var(--cd-gold);
+      color: var(--cd-gold);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(200,169,107,0.25), rgba(49,93,145,0.2));
+      border-color: var(--cd-gold);
+      color: var(--cd-gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 28px 24px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--cd-surface);
+      border: 1px solid var(--cd-border);
+      border-radius: var(--cd-radius);
+      padding: 22px;
+    }
+    .card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+      color: var(--cd-silver);
+      margin-bottom: 6px;
+    }
+    .card .sub {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cd-gold);
+      margin-bottom: 14px;
+    }
+    .card p, .card li {
+      font-size: 0.85rem;
+      color: var(--cd-muted);
+    }
+    input, textarea, select {
+      width: 100%;
+      margin: 6px 0 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--cd-border);
+      background: var(--cd-midnight);
+      color: var(--cd-ivory);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .log {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      background: var(--cd-black);
+      border: 1px solid var(--cd-border);
+      border-radius: 8px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      color: var(--cd-platinum);
+      white-space: pre-wrap;
+    }
+    .stat-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .stat {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--cd-muted);
+    }
+    .stat strong { color: var(--cd-gold); font-size: 1.1rem; display: block; }
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--cd-border);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--cd-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="tag">Cloud Dynasty · Field Reliability</div>
+    <h1>RUGGEDSYNC FIELD LAYER</h1>
+    <p>
+      Offline-to-online reliability sidecar for FSM apps.
+      Media queueing · Conflict-proof notes · Never-retype invoices &amp; estimates.
+      Built on Vision. United by Purpose. Defined by Infinity.
+    </p>
+    <div class="status-bar">
+      <span id="connBadge" class="badge online">ONLINE</span>
+      <button class="btn" id="toggleConn">Toggle Offline / Online</button>
+      <button class="btn primary" id="syncBtn">Force Sync</button>
+      <button class="btn" id="healthBtn">Refresh Health</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Media -->
+    <section class="card">
+      <div class="sub">O08 · Media Queue</div>
+      <h2>Media Queueing</h2>
+      <p>Capture job photos offline. They queue durably and upload when connectivity returns.</p>
+      <input id="mediaJob" placeholder="Job ID" value="JOB-8842" />
+      <input id="mediaUri" placeholder="Local URI / filename" value="site-photo-01.jpg" />
+      <button class="btn primary" id="enqueueMedia">Enqueue Photo</button>
+      <div class="stat-row" id="mediaStats"></div>
+    </section>
+
+    <!-- Notes -->
+    <section class="card">
+      <div class="sub">Conflict-Proof · Vector Clocks</div>
+      <h2>Field Notes</h2>
+      <p>Unlimited version history. Concurrent edits detected and preserved.</p>
+      <input id="noteTitle" placeholder="Note title" value="HVAC Inspection" />
+      <textarea id="noteContent" placeholder="Note content">Compressor noise elevated. Filter dirty. Replaced filter, tested airflow.</textarea>
+      <button class="btn primary" id="createNote">Create Note</button>
+      <button class="btn" id="simConflict">Simulate Concurrent Edit</button>
+      <div class="stat-row" id="noteStats"></div>
+    </section>
+
+    <!-- Invoices -->
+    <section class="card">
+      <div class="sub">Never Retype</div>
+      <h2>Invoices &amp; Estimates</h2>
+      <p>Drafts auto-persist. Survive offline periods and app restarts without retyping.</p>
+      <input id="invCustomer" placeholder="Customer" value="Acme Industrial" />
+      <select id="invType">
+        <option value="invoice">Invoice</option>
+        <option value="estimate">Estimate</option>
+      </select>
+      <input id="invDesc" placeholder="Line description" value="Labor — diagnostic (2h)" />
+      <input id="invPrice" type="number" placeholder="Unit price" value="95" />
+      <button class="btn primary" id="createInv">Create Draft</button>
+      <button class="btn" id="addLine">Add Line Item</button>
+      <div class="stat-row" id="invStats"></div>
+    </section>
+
+    <!-- Health / Log -->
+    <section class="card" style="grid-column: 1 / -1;">
+      <div class="sub">System Health</div>
+      <h2>Orchestrator</h2>
+      <div id="healthPanel" class="stat-row"></div>
+      <div class="log" id="eventLog">Events will appear here…</div>
+    </section>
+  </main>
+
+  <footer>
+    CLOUD DYNASTY · RUGGEDSYNC FIELD LAYER · BEYOND BOUNDARIES. BEYOND TIME.
+  </footer>
+
+  <script type="module">
+    // Inline minimal RUGGEDSYNC for browser demo (mirrors src-js)
+    const generateId = (p = "rs") => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    const now = () => Date.now();
+    const simpleChecksum = (d) => {
+      let h = 0;
+      const s = String(d);
+      for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+      return `c${Math.abs(h).toString(16)}`;
+    };
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const mergeVC = (a, b) => {
+      const r = { ...a };
+      for (const [k, v] of Object.entries(b)) r[k] = Math.max(r[k] ?? 0, v);
+      return r;
+    };
+    const cmpVC = (a, b) => {
+      let ag = false, bg = false;
+      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+        if ((a[k] ?? 0) > (b[k] ?? 0)) ag = true;
+        if ((b[k] ?? 0) > (a[k] ?? 0)) bg = true;
+      }
+      if (ag && bg) return "concurrent";
+      if (ag) return "after";
+      if (bg) return "before";
+      return "equal";
+    };
+
+    class Store {
+      constructor() {
+        this.media = new Map(); this.notes = new Map();
+        this.invoices = new Map(); this.events = [];
+      }
+      async setMedia(i) { this.media.set(i.id, { ...i }); }
+      async getAllMedia(j) {
+        const a = [...this.media.values()];
+        return j ? a.filter(x => x.jobId === j) : a;
+      }
+      async setNote(n) { this.notes.set(n.id, { ...n, versions: [...n.versions] }); }
+      async getNote(id) { return this.notes.get(id) ?? null; }
+      async getAllNotes(j) {
+        const a = [...this.notes.values()];
+        return j ? a.filter(x => x.jobId === j) : a;
+      }
+      async setInvoice(i) { this.invoices.set(i.id, { ...i, lineItems: i.lineItems.map(l => ({ ...l })) }); }
+      async getInvoice(id) { return this.invoices.get(id) ?? null; }
+      async getAllInvoices(j) {
+        const a = [...this.invoices.values()];
+        return j ? a.filter(x => x.jobId === j) : a;
+      }
+      async appendEvent(e) { this.events.push(e); if (this.events.length > 200) this.events.shift(); }
+      async getEvents(n = 30) { return this.events.slice(-n); }
+    }
+
+    const store = new Store();
+    const deviceId = "demo-tablet-01";
+    const techId = "tech_field_07";
+    let connection = "online";
+    let lastNoteId = null;
+    let lastInvId = null;
+
+    async function enqueueMedia() {
+      const jobId = document.getElementById("mediaJob").value || "JOB-000";
+      const uri = document.getElementById("mediaUri").value || "photo.jpg";
+      const item = {
+        id: generateId("media"), jobId, localUri: uri, mimeType: "image/jpeg",
+        sizeBytes: 180000 + Math.floor(Math.random() * 50000),
+        checksum: simpleChecksum(uri), status: "queued",
+        createdAt: now(), updatedAt: now(), retryCount: 0, metadata: {}
+      };
+      await store.setMedia(item);
+      await store.appendEvent({ id: generateId("evt"), type: "media", entityId: item.id, action: "enqueued", timestamp: now(), success: true });
+      if (connection === "online") await processMedia();
+      refresh();
+    }
+
+    async function processMedia() {
+      const pending = (await store.getAllMedia()).filter(m => m.status === "queued" || m.status === "failed");
+      for (const item of pending) {
+        item.status = "uploading"; item.updatedAt = now();
+        await store.setMedia(item);
+        await sleep(40);
+        item.status = "uploaded";
+        item.remoteUrl = `https://cdn.clouddynasty.cloud/media/${item.id}`;
+        item.updatedAt = now();
+        await store.setMedia(item);
+        await store.appendEvent({ id: generateId("evt"), type: "media", entityId: item.id, action: "uploaded", timestamp: now(), success: true });
+      }
+    }
+
+    async function createNote() {
+      const title = document.getElementById("noteTitle").value;
+      const content = document.getElementById("noteContent").value;
+      const id = generateId("note");
+      const version = { versionId: generateId("nv"), content, authorId: techId, timestamp: now(), vectorClock: { [deviceId]: 1 } };
+      const note = { id, jobId: "JOB-8842", title, currentContent: content, status: "local", versions: [version], createdAt: now(), updatedAt: now() };
+      await store.setNote(note);
+      lastNoteId = id;
+      await store.appendEvent({ id: generateId("evt"), type: "note", entityId: id, action: "created", timestamp: now(), success: true });
+      refresh();
+    }
+
+    async function simConflict() {
+      if (!lastNoteId) { alert("Create a note first"); return; }
+      const note = await store.getNote(lastNoteId);
+      // Local advance
+      const last = note.versions[note.versions.length - 1];
+      const nextClock = { ...last.vectorClock };
+      nextClock[deviceId] = (nextClock[deviceId] || 0) + 1;
+      note.versions.push({ versionId: generateId("nv"), content: note.currentContent + " [local edit]", authorId: techId, timestamp: now(), vectorClock: nextClock });
+      note.currentContent += " [local edit]";
+      // Remote concurrent
+      const remote = { versionId: generateId("nv"), content: "Remote concurrent edit from office", authorId: "office-tech", timestamp: now(), vectorClock: { "office-device": 1 } };
+      note.versions.push(remote);
+      note.conflictVersions = [note.versions[note.versions.length - 2], remote];
+      note.status = "conflict";
+      note.updatedAt = now();
+      await store.setNote(note);
+      await store.appendEvent({ id: generateId("evt"), type: "note", entityId: note.id, action: "conflict_detected", timestamp: now(), success: false, message: "Concurrent edit" });
+      refresh();
+    }
+
+    async function createInv() {
+      const customer = document.getElementById("invCustomer").value;
+      const type = document.getElementById("invType").value;
+      const desc = document.getElementById("invDesc").value;
+      const price = parseFloat(document.getElementById("invPrice").value) || 0;
+      const id = generateId("inv");
+      const lineItems = [{ id: generateId("li"), description: desc, quantity: 1, unitPrice: price }];
+      const base = { id, jobId: "JOB-8842", type, customerName: customer, lineItems, status: "draft", localVersion: 1, createdAt: now(), updatedAt: now() };
+      base.checksum = simpleChecksum(JSON.stringify(base));
+      await store.setInvoice(base);
+      lastInvId = id;
+      await store.appendEvent({ id: generateId("evt"), type: "invoice", entityId: id, action: "draft_created", timestamp: now(), success: true });
+      refresh();
+    }
+
+    async function addLine() {
+      if (!lastInvId) { alert("Create a draft first"); return; }
+      const inv = await store.getInvoice(lastInvId);
+      const desc = document.getElementById("invDesc").value || "Additional line";
+      const price = parseFloat(document.getElementById("invPrice").value) || 50;
+      inv.lineItems.push({ id: generateId("li"), description: desc, quantity: 1, unitPrice: price });
+      inv.localVersion += 1;
+      inv.updatedAt = now();
+      inv.checksum = simpleChecksum(JSON.stringify({ jobId: inv.jobId, lineItems: inv.lineItems, localVersion: inv.localVersion }));
+      await store.setInvoice(inv);
+      refresh();
+    }
+
+    async function forceSync() {
+      if (connection !== "online") { alert("Currently offline"); return; }
+      await processMedia();
+      const notes = await store.getAllNotes();
+      for (const n of notes) {
+        if (n.status === "local" || n.status === "resolved") {
+          n.status = "synced"; n.lastSyncedAt = now();
+          await store.setNote(n);
+        }
+      }
+      const invs = await store.getAllInvoices();
+      for (const i of invs) {
+        if (i.status === "draft" || i.status === "pending_sync") {
+          i.status = "synced"; i.lastSyncedAt = now();
+          await store.setInvoice(i);
+        }
+      }
+      await store.appendEvent({ id: generateId("evt"), type: "system", entityId: "orchestrator", action: "sync_cycle_complete", timestamp: now(), success: true });
+      refresh();
+    }
+
+    function toggleConn() {
+      connection = connection === "online" ? "offline" : "online";
+      const badge = document.getElementById("connBadge");
+      badge.textContent = connection.toUpperCase();
+      badge.className = "badge " + connection;
+      if (connection === "online") forceSync();
+      else refresh();
+    }
+
+    async function refresh() {
+      const media = await store.getAllMedia();
+      const notes = await store.getAllNotes();
+      const invs = await store.getAllInvoices();
+      const events = await store.getEvents(25);
+
+      document.getElementById("mediaStats").innerHTML = `
+        <div class="stat"><strong>${media.filter(m=>m.status==="queued").length}</strong>Queued</div>
+        <div class="stat"><strong>${media.filter(m=>m.status==="uploaded").length}</strong>Uploaded</div>
+        <div class="stat"><strong>${media.filter(m=>m.status==="failed").length}</strong>Failed</div>`;
+
+      document.getElementById("noteStats").innerHTML = `
+        <div class="stat"><strong>${notes.length}</strong>Total</div>
+        <div class="stat"><strong>${notes.filter(n=>n.status==="local").length}</strong>Local</div>
+        <div class="stat"><strong>${notes.filter(n=>n.status==="conflict").length}</strong>Conflict</div>
+        <div class="stat"><strong>${notes.filter(n=>n.status==="synced").length}</strong>Synced</div>`;
+
+      document.getElementById("invStats").innerHTML = `
+        <div class="stat"><strong>${invs.length}</strong>Total</div>
+        <div class="stat"><strong>${invs.filter(i=>i.status==="draft").length}</strong>Draft</div>
+        <div class="stat"><strong>${invs.filter(i=>i.status==="synced").length}</strong>Synced</div>`;
+
+      document.getElementById("healthPanel").innerHTML = `
+        <div class="stat"><strong>${connection}</strong>Connection</div>
+        <div class="stat"><strong>${deviceId}</strong>Device</div>
+        <div class="stat"><strong>${techId}</strong>Tech</div>
+        <div class="stat"><strong>${media.length + notes.length + invs.length}</strong>Entities</div>`;
+
+      document.getElementById("eventLog").textContent = events
+        .map(e => `${new Date(e.timestamp).toISOString().slice(11,19)}  [${e.type}] ${e.action}  ${e.entityId.slice(0,18)}  ${e.success ? "OK" : "FAIL"}${e.message ? " — " + e.message : ""}`)
+        .join("\n") || "No events yet.";
+    }
+
+    document.getElementById("toggleConn").onclick = toggleConn;
+    document.getElementById("syncBtn").onclick = forceSync;
+    document.getElementById("healthBtn").onclick = refresh;
+    document.getElementById("enqueueMedia").onclick = enqueueMedia;
+    document.getElementById("createNote").onclick = createNote;
+    document.getElementById("simConflict").onclick = simConflict;
+    document.getElementById("createInv").onclick = createInv;
+    document.getElementById("addLine").onclick = addLine;
+
+    refresh();
+  </script>
+</body>
+</html>

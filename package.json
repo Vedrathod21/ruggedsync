@@ -5,10 +5,12 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "demo": "npx serve demo -p 4173",
+    "demo": "node server.js",
     "verify": "npm run build && npm test"
   },
   "keywords": [
@@ -29,6 +31,7 @@
     "@types/node": "^22.9.0"
   },
   "dependencies": {
+    "express": "^5.3.0",
     "uuid": "^11.0.3"
   }
 }

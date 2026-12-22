@@ -348,7 +348,11 @@
     }
 
     async function simConflict() {
-      if (!lastNoteId) { alert("Create a note first"); return; }
+      if (!lastNoteId) {
+        await store.appendEvent({ id: generateId("evt"), type: "note", entityId: "ui", action: "notice", timestamp: now(), success: false, message: "Create a note first" });
+        refresh();
+        return;
+      }
       const note = await store.getNote(lastNoteId);
       // Local advance
       const last = note.versions[note.versions.length - 1];
@@ -383,7 +387,11 @@
     }
 
     async function addLine() {
-      if (!lastInvId) { alert("Create a draft first"); return; }
+      if (!lastInvId) {
+        await store.appendEvent({ id: generateId("evt"), type: "invoice", entityId: "ui", action: "notice", timestamp: now(), success: false, message: "Create a draft first" });
+        refresh();
+        return;
+      }
       const inv = await store.getInvoice(lastInvId);
       const desc = document.getElementById("invDesc").value || "Additional line";
       const price = parseFloat(document.getElementById("invPrice").value) || 50;
@@ -396,7 +404,11 @@
     }
 
     async function forceSync() {
-      if (connection !== "online") { alert("Currently offline"); return; }
+      if (connection !== "online") {
+        await store.appendEvent({ id: generateId("evt"), type: "system", entityId: "orchestrator", action: "sync_skipped", timestamp: now(), success: false, message: "Currently offline" });
+        refresh();
+        return;
+      }
       await processMedia();
       const notes = await store.getAllNotes();
       for (const n of notes) {

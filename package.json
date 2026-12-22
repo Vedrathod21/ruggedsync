@@ -1,17 +1,23 @@
 {
   "name": "@clouddynasty/ruggedsync-field-layer",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "RUGGEDSYNC FIELD LAYER — Offline-to-Online Reliability Layer for FSM apps. Media queueing, conflict-proof notes, never-retype invoices/estimates. Cloud Dynasty Architecture.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=20.x"
+  },
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
     "build": "tsc",
+    "vercel-build": "npm run build",
+    "lint": "tsc --noEmit",
     "test": "vitest run",
+    "test:js": "node --test tests-js/ruggedsync.test.js",
     "test:watch": "vitest",
     "demo": "node server.js",
-    "verify": "npm run build && npm test"
+    "verify": "npm run build && npm test && npm run test:js"
   },
   "keywords": [
     "fsm",

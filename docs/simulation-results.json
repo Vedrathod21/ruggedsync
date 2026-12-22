@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-12-22T15:26:30.290Z",
+  "nodeVersion": "v22.24.0",
+  "allPassed": true,
+  "totalScenarios": 6,
+  "scenarios": [
+    {
+      "name": "Normal",
+      "category": "Expected field conditions",
+      "durationMs": 13.9,
+      "healthScore": 100,
+      "mediaUploaded": 20,
+      "mergeClean": true,
+      "autoMergedLines": 2,
+      "pdfBytes": 1460,
+      "silentDataLoss": false,
+      "outcome": "PASS"
+    },
+    {
+      "name": "Optimistic",
+      "category": "Strong Wi-Fi, 0% errors, full remote adapter",
+      "durationMs": 44.11,
+      "healthScore": 100,
+      "mediaUploaded": 100,
+      "operationsProcessed": 1,
+      "syncMode": "remote",
+      "silentDataLoss": false,
+      "outcome": "PASS"
+    },
+    {
+      "name": "Stress",
+      "category": "3,000 total records (2,000 media + 500 notes + 500 invoices)",
+      "durationMs": 351.92,
+      "enqueue2000Ms": 48.73,
+      "drain2000Ms": 116.47,
+      "mediaUploaded": 2000,
+      "searchMatches": 500,
+      "searchQueryMs": 34,
+      "healthScore": 100,
+      "silentDataLoss": false,
+      "outcome": "PASS"
+    },
+    {
+      "name": "Failure",
+      "category": "Transient 503 errors + server checksum mismatch quarantine",
+      "durationMs": 4.77,
+      "flakyRecovered": 10,
+      "corruptQuarantinedDeadLetter": 1,
+      "healthScoreBeforeRecovery": 88,
+      "deadLetterRequeuedByRecovery": 1,
+      "silentDataLoss": false,
+      "outcome": "PASS"
+    },
+    {
+      "name": "Worst-Case",
+      "category": "Outage + crash artifact + edit collision + tamper + RBAC + burst",
+      "durationMs": 1.72,
+      "stuckRecovered": 1,
+      "conflictMarkersGenerated": true,
+      "rbacBlocked": true,
+      "tamperRejected": true,
+      "rateLimitBlocked4th": true,
+      "healthScoreOffline": 85,
+      "healthGradeOffline": "healthy",
+      "silentDataLoss": false,
+      "outcome": "PASS"
+    },
+    {
+      "name": "Future",
+      "category": "Multi-currency/multi-tax mesh across 5 field devices",
+      "durationMs": 1.25,
+      "currency": "EUR",
+      "exactTotalCents": 58779,
+      "mergedVectorClockDevices": 5,
+      "convertedFromEstimate": true,
+      "silentDataLoss": false,
+      "outcome": "PASS"
+    }
+  ],
+  "disclaimer": "Executed in-process against dist/index.js using MemoryStorageAdapter and stubbed remote/upload callbacks (no live network/DB/PSP)."
+}

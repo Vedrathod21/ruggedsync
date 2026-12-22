@@ -3,483 +3,762 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUGGEDSYNC FIELD LAYER · Cloud Dynasty</title>
+  <title>Cloud Dynasty · RuggedSync Field Layer</title>
+  <meta name="description" content="Cloud Dynasty — Beyond Boundaries. Beyond Time. RuggedSync offline-to-online field operations reliability platform with Celestial Sovereignty architecture." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --cd-black: #030509;
-      --cd-midnight: #080F1D;
-      --cd-surface: #101827;
-      --cd-ivory: #F4F3EF;
-      --cd-muted: #929CAB;
-      --cd-silver: #D9E0E8;
-      --cd-platinum: #AAB7C8;
-      --cd-gold: #C8A96B;
-      --cd-blue: #315D91;
-      --cd-violet: #6550A0;
-      --cd-border: #252F3D;
-      --cd-radius: 14px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Manrope", system-ui, sans-serif;
-      background: var(--cd-black);
-      color: var(--cd-ivory);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
-    .hero {
-      padding: 48px 24px 32px;
-      border-bottom: 1px solid var(--cd-border);
-      background: linear-gradient(180deg, var(--cd-midnight) 0%, var(--cd-black) 100%);
-    }
-    .hero h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--cd-silver);
-    }
-    .hero .tag {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cd-gold);
-      margin-top: 8px;
-    }
-    .hero p {
-      max-width: 640px;
-      margin-top: 16px;
-      color: var(--cd-muted);
-      font-size: 0.95rem;
-    }
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-top: 28px;
-    }
-    .badge {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--cd-border);
-      background: var(--cd-surface);
-    }
-    .badge.online { border-color: #2d6a4f; color: #95d5b2; }
-    .badge.offline { border-color: #9b2226; color: #f4a261; }
-    .btn {
-      font-family: "Manrope", sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: var(--cd-radius);
-      border: 1px solid var(--cd-platinum);
-      background: transparent;
-      color: var(--cd-silver);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .btn:hover {
-      background: rgba(200, 169, 107, 0.12);
-      border-color: var(--cd-gold);
-      color: var(--cd-gold);
-    }
-    .btn.primary {
-      background: linear-gradient(135deg, rgba(200,169,107,0.25), rgba(49,93,145,0.2));
-      border-color: var(--cd-gold);
-      color: var(--cd-gold);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      padding: 28px 24px 60px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--cd-surface);
-      border: 1px solid var(--cd-border);
-      border-radius: var(--cd-radius);
-      padding: 22px;
-    }
-    .card h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.35rem;
-      color: var(--cd-silver);
-      margin-bottom: 6px;
-    }
-    .card .sub {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--cd-gold);
-      margin-bottom: 14px;
-    }
-    .card p, .card li {
-      font-size: 0.85rem;
-      color: var(--cd-muted);
-    }
-    input, textarea, select {
-      width: 100%;
-      margin: 6px 0 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--cd-border);
-      background: var(--cd-midnight);
-      color: var(--cd-ivory);
-      font-family: inherit;
-      font-size: 0.85rem;
-    }
-    textarea { min-height: 72px; resize: vertical; }
-    .log {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      background: var(--cd-black);
-      border: 1px solid var(--cd-border);
-      border-radius: 8px;
-      padding: 12px;
-      max-height: 220px;
-      overflow-y: auto;
-      color: var(--cd-platinum);
-      white-space: pre-wrap;
-    }
-    .stat-row {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
-    .stat {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--cd-muted);
-    }
-    .stat strong { color: var(--cd-gold); font-size: 1.1rem; display: block; }
-    footer {
-      text-align: center;
-      padding: 24px;
-      border-top: 1px solid var(--cd-border);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      color: var(--cd-muted);
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="hero">
-    <div class="tag">Cloud Dynasty · Field Reliability</div>
-    <h1>RUGGEDSYNC FIELD LAYER</h1>
-    <p>
-      Offline-to-online reliability sidecar for FSM apps.
-      Media queueing · Conflict-proof notes · Never-retype invoices &amp; estimates.
-      Built on Vision. United by Purpose. Defined by Infinity.
-    </p>
-    <div class="status-bar">
-      <span id="connBadge" class="badge online">ONLINE</span>
-      <button class="btn" id="toggleConn">Toggle Offline / Online</button>
-      <button class="btn primary" id="syncBtn">Force Sync</button>
-      <button class="btn" id="healthBtn">Refresh Health</button>
+  <div class="celestial-progress-track" aria-hidden="true">
+    <div id="celestialProgress" class="celestial-progress-fill"></div>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebarScrim" class="sidebar-scrim"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="brand-mark">
+        <svg class="dynasty-emblem" viewBox="0 0 48 48" fill="none" aria-label="Cloud Dynasty Sovereign Emblem">
+          <defs>
+            <linearGradient id="cdSilverGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F4F3EF" />
+              <stop offset="55%" stop-color="#D9E0E8" />
+              <stop offset="100%" stop-color="#AAB7C8" />
+            </linearGradient>
+          </defs>
+          <circle class="emblem-orbit" cx="24" cy="24" r="20" stroke="url(#cdSilverGrad)" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="3 5" />
+          <path d="M10 29C10 23.5 14.5 19.5 20 19.5C21.2 15.2 25.1 12 29.8 12C35.2 12 39.5 16.3 39.5 21.7C39.5 22.1 39.4 22.6 39.3 23C41.5 24 43 26.2 43 28.8C43 32.3 40.2 35 36.7 35H14.8C12 35 10 32.3 10 29Z" stroke="url(#cdSilverGrad)" stroke-width="1.35" stroke-linejoin="round" />
+          <path d="M24 17.5L26.2 23.8L32.5 26L26.2 28.2L24 34.5L21.8 28.2L15.5 26L21.8 23.8L24 17.5Z" fill="#C8A96B" fill-opacity="0.92" />
+          <circle cx="24" cy="26" r="1.4" fill="#030509" />
+        </svg>
+        <div class="brand-text">
+          <div class="wordmark">Cloud Dynasty</div>
+          <div class="sub">RuggedSync · Field Layer</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Field Operations</div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="overview" type="button">
+          <span>Overview</span>
+          <span class="nav-count" id="navScore">100</span>
+        </button>
+        <button class="nav-btn" data-view="media" type="button">
+          <span>Media Queue</span>
+          <span class="nav-count" id="navMedia">0</span>
+        </button>
+        <button class="nav-btn" data-view="notes" type="button">
+          <span>Field Notes</span>
+          <span class="nav-count" id="navNotes">0</span>
+        </button>
+        <button class="nav-btn" data-view="invoices" type="button">
+          <span>Invoices</span>
+          <span class="nav-count" id="navInvoices">0</span>
+        </button>
+        <button class="nav-btn" data-view="jobs" type="button">
+          <span>Job Dossiers</span>
+          <span class="nav-count" id="navJobs">0</span>
+        </button>
+        <button class="nav-btn" data-view="search" type="button">
+          <span>Search &amp; Analytics</span>
+        </button>
+        <button class="nav-btn" data-view="reliability" type="button">
+          <span>Reliability &amp; Security</span>
+          <span class="nav-count" id="navIssues">0</span>
+        </button>
+        <div class="nav-section-label" style="margin-top:10px;">Brand Architecture</div>
+        <button class="nav-btn" data-view="dynasty" type="button">
+          <span>Dynasty System</span>
+          <span class="nav-count">07</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="foot-tagline">Beyond Boundaries. Beyond Time.</div>
+        <div class="mono" style="margin-top:5px;font-size:9.5px;letter-spacing:0.08em;">STORAGE: LOCAL PERSISTENT</div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle menu">Menu</button>
+          <div class="breadcrumb">Cloud Dynasty / <strong id="breadcrumbCurrent">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span id="connLabel" class="conn-label conn-online">Online</span>
+          <select id="connSelect" aria-label="Connection state" class="hide-xs" style="width:auto;min-height:36px;">
+            <option value="online">Online</option>
+            <option value="degraded">Degraded</option>
+            <option value="offline">Offline</option>
+          </select>
+          <button id="verifyConnBtn" class="btn sm hide-xs" type="button">Verify Link</button>
+          <button id="syncNowBtn" class="btn primary sm" type="button">Sync Now</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- OVERVIEW -->
+        <section id="view-overview" class="view-panel active">
+          <div class="dynasty-hero">
+            <div>
+              <div class="hero-eyebrow">Cloud Dynasty · Founding Philosophy · Field Operations</div>
+              <h1>We Were Never Made to Fit the Sky.</h1>
+              <div class="hero-italic">We were made to redefine infinity.</div>
+              <p class="hero-sub">RuggedSync Field Layer safeguards every capture, versioned field note, and invoice draft across unstable connectivity — sovereign in reliability, timeless in architecture, persisted directly in your browser.</p>
+              <div class="meta-line" style="margin-top:16px;">
+                <span id="serverStatusText">Checking server link…</span>
+                <span aria-hidden="true">·</span>
+                <span id="syncModeText">Sync mode: local demo simulation</span>
+              </div>
+            </div>
+            <div class="hero-marker" aria-hidden="true">01</div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-label">System Health Score</div>
+              <div id="kpiHealth" class="kpi-val gold">100</div>
+              <div id="kpiHealthGrade" class="kpi-sub">Healthy · deterministic formula</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Media Queue</div>
+              <div id="kpiMedia" class="kpi-val">0</div>
+              <div id="kpiMediaSub" class="kpi-sub">0 queued · 0 uploaded</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Pending Notes</div>
+              <div id="kpiNotes" class="kpi-val">0</div>
+              <div id="kpiNotesSub" class="kpi-sub">0 conflicts</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Invoice &amp; Estimate Drafts</div>
+              <div id="kpiInvoices" class="kpi-val">0</div>
+              <div id="kpiInvoicesSub" class="kpi-sub">0 unsynced · 0 conflicts</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Sync &amp; Recovery Controls</h2>
+                <span class="meta-line mono" id="deviceMeta"></span>
+              </div>
+              <p style="color:var(--cd-muted);font-size:13px;">Test real offline queueing, simulate interrupted uploads left behind after a crash, and run safe non-destructive recovery.</p>
+              <div class="btn-row">
+                <button id="ovOfflineTest" class="btn" type="button">Toggle Offline</button>
+                <button id="ovRecoverBtn" class="btn" type="button">Run Safe Recovery</button>
+                <button id="ovSeedBtn" class="btn" type="button">Load Sample Field Data</button>
+                <button id="ovResetBtn" class="btn danger" type="button">Clear Local Data</button>
+              </div>
+              <div style="margin-top:20px;">
+                <div class="meta-line" style="justify-content:space-between;">
+                  <span>Local Media Storage Quota</span>
+                  <span class="mono" id="quotaText">0 KB / 25 MB (0%)</span>
+                </div>
+                <div class="progress-track">
+                  <div id="quotaBar" class="progress-fill" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Recent Sync Activity</h2>
+                <span class="meta-line" id="eventCountLabel">0 events</span>
+              </div>
+              <div id="recentActivity" class="row-list">
+                <div class="empty-state">No sync activity yet. Enqueue media, create a note, or load sample field data.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="light-realm">
+            <div>
+              <div class="lr-kicker">A Different Dimension · 05</div>
+              <h2>Not everything extraordinary lives in darkness.</h2>
+              <div class="lr-italic">Some things are born in light.</div>
+              <p>A space dedicated to clarity, imagination, and the limitless possibilities of creation.</p>
+            </div>
+            <button type="button" class="btn-light-realm" data-goto-view="dynasty">Discover the Vision &#8599;</button>
+          </div>
+        </section>
+
+        <!-- MEDIA QUEUE -->
+        <section id="view-media" class="view-panel">
+          <div class="page-head">
+            <div>
+              <h1>Media Queue</h1>
+              <p>Select a real image/file from disk for SHA-256 checksum verification, browser thumbnail generation, and optional canvas compression, or enqueue a field capture entry.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Capture or Enqueue Media</h2>
+              <span class="meta-line">Simulated upload unless external CDN uploadFn is wired</span>
+            </div>
+            <div class="field-grid cols-3">
+              <label class="field">Job ID
+                <input id="mediaJob" type="text" value="JOB-8842" />
+              </label>
+              <label class="field">Category
+                <select id="mediaCategory">
+                  <option value="photo">Photo</option>
+                  <option value="video">Video</option>
+                  <option value="document">Document</option>
+                  <option value="audio">Audio</option>
+                  <option value="signature">Signature</option>
+                </select>
+              </label>
+              <label class="field">Priority
+                <select id="mediaPriority">
+                  <option value="normal">Normal</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label class="field">Local URI / Filename
+                <input id="mediaUri" type="text" value="hvac-compressor-01.jpg" />
+              </label>
+              <label class="field">MIME Type
+                <select id="mediaMime">
+                  <option value="image/jpeg">image/jpeg</option>
+                  <option value="image/png">image/png</option>
+                  <option value="image/webp">image/webp</option>
+                  <option value="video/mp4">video/mp4</option>
+                  <option value="application/pdf">application/pdf</option>
+                  <option value="audio/mpeg">audio/mpeg</option>
+                </select>
+              </label>
+              <label class="field">Upload Quality (0.4 – 1.0)
+                <input id="mediaQuality" type="number" min="0.4" max="1.0" step="0.05" value="0.82" />
+              </label>
+              <label class="field span-all">Optional: Attach Real Local File (computes real SHA-256 + compresses image in browser)
+                <input id="mediaFileInput" type="file" accept="image/*,video/*,audio/*,application/pdf" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="enqueueMediaBtn" class="btn primary" type="button">Enqueue Media</button>
+              <button id="simFailUploadBtn" class="btn" type="button">Simulate Failed Upload</button>
+              <button id="simStuckBtn" class="btn" type="button">Simulate Stuck Upload</button>
+              <button id="retryMediaBtn" class="btn" type="button">Retry Failed &amp; Dead-Letter</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Queue Items</h2>
+              <div class="segmented" id="mediaFilterBar">
+                <button class="seg-btn active" data-filter="all" type="button">All</button>
+                <button class="seg-btn" data-filter="queued" type="button">Queued</button>
+                <button class="seg-btn" data-filter="uploaded" type="button">Uploaded</button>
+                <button class="seg-btn" data-filter="failed" type="button">Failed</button>
+                <button class="seg-btn" data-filter="dead_letter" type="button">Dead-Letter</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Preview</th>
+                    <th>File &amp; Checksum</th>
+                    <th>Job</th>
+                    <th>Priority</th>
+                    <th class="num">Size</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="mediaTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- FIELD NOTES -->
+        <section id="view-notes" class="view-panel">
+          <div class="page-head">
+            <div>
+              <h1>Conflict-Proof Field Notes</h1>
+              <p>Vector-clock versioned notes with full revision history, concurrent edit preservation, line-level three-way merge resolution, attachments, and soft deletion.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Create or Edit Note</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">Job ID
+                <input id="noteJob" type="text" value="JOB-8842" />
+              </label>
+              <label class="field">Note Title
+                <input id="noteTitle" type="text" value="HVAC Rooftop Inspection" />
+              </label>
+              <label class="field span-all">Content
+                <textarea id="noteContent">Unit: RTU-04 rooftop carrier
+Compressor noise elevated during startup cycle.
+Replaced air filter (20x25x4 MERV-11).
+Static pressure verified within nominal range.</textarea>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="createNoteBtn" class="btn primary" type="button">Save New Note</button>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cd-muted);margin-left:auto;">
+                <input id="showDeletedNotes" type="checkbox" style="width:16px;height:16px;min-height:16px;" />
+                Show soft-deleted
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Stored Notes</h2>
+              <input id="noteSearchInput" type="search" placeholder="Filter notes…" style="max-width:260px;min-height:36px;" />
+            </div>
+            <div id="notesList" class="row-list"></div>
+          </div>
+        </section>
+
+        <!-- INVOICES & ESTIMATES -->
+        <section id="view-invoices" class="view-panel">
+          <div class="page-head">
+            <div>
+              <h1>Invoices &amp; Estimates</h1>
+              <p>Auto-persisted drafts with exact integer-cent math, discounts, multi-tax rules, currency selection, estimate-to-invoice conversion, partial payment ledger tracking, and real PDF export.</p>
+            </div>
+          </div>
+
+          <div class="notice">
+            Payment entries record cash, check, or externally processed transactions on the local ledger only. No live credit card or ACH processing is connected.
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Create Draft</h2>
+            </div>
+            <div class="field-grid cols-3">
+              <label class="field">Job ID
+                <input id="invJob" type="text" value="JOB-8842" />
+              </label>
+              <label class="field">Document Type
+                <select id="invType">
+                  <option value="estimate">Estimate</option>
+                  <option value="invoice">Invoice</option>
+                </select>
+              </label>
+              <label class="field">Currency
+                <select id="invCurrency">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="CAD">CAD</option>
+                </select>
+              </label>
+              <label class="field">Customer Name
+                <input id="invCustomer" type="text" value="Acme Industrial Facilities" />
+              </label>
+              <label class="field">Discount (%)
+                <input id="invDiscountPct" type="number" min="0" max="100" step="0.5" value="0" />
+              </label>
+              <label class="field">Document Tax Rate (%)
+                <input id="invTaxPct" type="number" min="0" max="50" step="0.25" value="8" />
+              </label>
+              <label class="field">Line Item Description
+                <input id="invDesc" type="text" value="Diagnostic labor (2 hrs)" />
+              </label>
+              <label class="field">Qty
+                <input id="invQty" type="number" min="0.25" step="0.25" value="2" />
+              </label>
+              <label class="field">Unit Price
+                <input id="invPrice" type="number" min="0" step="0.01" value="95.00" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="createInvBtn" class="btn primary" type="button">Create Draft</button>
+              <button id="importInvBtn" class="btn" type="button">Import Draft JSON</button>
+              <input id="importInvFile" type="file" accept="application/json" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Saved Drafts</h2>
+              </div>
+              <div id="invoiceList" class="row-list"></div>
+            </div>
+
+            <div class="panel" id="invoiceDetailPanel">
+              <div class="panel-head">
+                <h2>Selected Document</h2>
+                <span class="meta-line mono" id="invDetailMeta">None selected</span>
+              </div>
+              <div id="invoiceDetailBody">
+                <div class="empty-state">Select a draft to manage line items, discounts, payments, conversion, finalization, or PDF export.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- JOB DOSSIERS -->
+        <section id="view-jobs" class="view-panel">
+          <div class="page-head">
+            <div>
+              <h1>Job Dossiers</h1>
+              <p>Optional sidecar view unifying job status, checklists, activity timelines, media, notes, and invoice sync status without replacing your core FSM system.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Register Job in Sidecar</h2>
+            </div>
+            <div class="field-grid cols-3">
+              <label class="field">Job ID
+                <input id="jobIdInput" type="text" value="JOB-9015" />
+              </label>
+              <label class="field">Title
+                <input id="jobTitleInput" type="text" value="Quarterly Chiller Service" />
+              </label>
+              <label class="field">Customer
+                <input id="jobCustomerInput" type="text" value="Northbridge Logistics" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="createJobBtn" class="btn primary" type="button">Register Job</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Active Jobs</h2></div>
+              <div id="jobsList" class="row-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Job Dossier &amp; Checklist</h2>
+                <span id="jobDetailMeta" class="meta-line mono"></span>
+              </div>
+              <div id="jobDetailBody">
+                <div class="empty-state">Select a job to inspect linked media, notes, invoices, completion checklist, and timeline.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEARCH & ANALYTICS -->
+        <section id="view-search" class="view-panel">
+          <div class="page-head">
+            <div>
+              <h1>Offline Search &amp; Analytics</h1>
+              <p>Fast local search across notes, media, invoices, and jobs with status filters, pagination, operational summaries, and formula-safe CSV/JSON export.</p>
+            </div>
+            <div class="btn-row" style="margin-top:0;">
+              <button id="exportJsonBtn" class="btn sm" type="button">Export JSON</button>
+              <button id="exportCsvBtn" class="btn sm" type="button">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="field-grid cols-3">
+              <label class="field">Keyword Query
+                <input id="searchQueryInput" type="search" placeholder="e.g. JOB-8842, HVAC, Acme" />
+              </label>
+              <label class="field">Entity Type
+                <select id="searchTypeSelect">
+                  <option value="all">All Types</option>
+                  <option value="media">Media</option>
+                  <option value="note">Notes</option>
+                  <option value="invoice">Invoices &amp; Estimates</option>
+                  <option value="job">Jobs</option>
+                </select>
+              </label>
+              <label class="field">Status
+                <select id="searchStatusSelect">
+                  <option value="all">All Statuses</option>
+                  <option value="queued">queued</option>
+                  <option value="uploaded">uploaded</option>
+                  <option value="failed">failed</option>
+                  <option value="dead_letter">dead_letter</option>
+                  <option value="local">local</option>
+                  <option value="conflict">conflict</option>
+                  <option value="synced">synced</option>
+                  <option value="draft">draft</option>
+                  <option value="finalized">finalized</option>
+                </select>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="runSearchBtn" class="btn primary" type="button">Search Local Data</button>
+              <span id="searchMeta" class="meta-line mono"></span>
+            </div>
+          </div>
+
+          <div class="kpi-strip" id="analyticsStrip"></div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Results</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Job</th>
+                    <th>Title</th>
+                    <th>Snippet</th>
+                    <th>Status</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="searchResultsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- RELIABILITY & SECURITY -->
+        <section id="view-reliability" class="view-panel">
+          <div class="page-head">
+            <div>
+              <h1>Reliability, Security &amp; AI</h1>
+              <p>Health scoring formula, error diagnostics, RBAC permission verification, redacted audit trail, and optional AI helper status.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Health Breakdown &amp; Recovery</h2>
+                <span class="meta-line mono" id="healthGradeLabel"></span>
+              </div>
+              <div id="healthIssuesList" class="row-list"></div>
+              <div class="btn-row">
+                <button id="relRecoverSafeBtn" class="btn primary" type="button">Recover Stuck Tasks</button>
+                <button id="relRecoverAllBtn" class="btn" type="button">Requeue Dead-Letter</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Role-Based Access Control</h2>
+                <span class="meta-line mono" id="activeRoleMeta"></span>
+              </div>
+              <label class="field">Active Demo Role
+                <select id="rbacRoleSelect">
+                  <option value="technician">technician</option>
+                  <option value="supervisor">supervisor</option>
+                  <option value="billing">billing</option>
+                  <option value="viewer">viewer</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <div id="rbacMatrix" style="margin-top:14px;font-size:12px;color:var(--cd-muted);"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Optional AI Intelligence</h2>
+              <span class="meta-line" id="aiStatusLine">Checking configuration…</span>
+            </div>
+            <p style="color:var(--cd-muted);font-size:13px;">Core offline sync never depends on AI. When no server-side API key is configured, the error explainer uses deterministic local rules labeled explicitly as offline heuristics with PII redaction.</p>
+            <div class="field-grid" style="margin-top:12px;">
+              <label class="field span-all">Test Error Explanation (emails, tokens, and phone numbers are redacted before analysis)
+                <input id="aiErrorInput" type="text" value="Upload failed: 503 timeout contacting server for tech@example.com" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="aiExplainBtn" class="btn" type="button">Explain Error</button>
+            </div>
+            <div id="aiExplainOut" class="notice" style="margin-top:14px;display:none;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Security Audit Trail</h2>
+              <span class="meta-line">Redacted locally · recent 30 actions</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Resource</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLOUD DYNASTY BRAND ARCHITECTURE -->
+        <section id="view-dynasty" class="view-panel">
+          <div class="dynasty-hero">
+            <div>
+              <div class="hero-eyebrow">Brand Identity &amp; Eternal Design Constitution</div>
+              <h1>Cloud Dynasty</h1>
+              <div class="hero-italic">Infinite Possibilities. One Eternal Dynasty.</div>
+              <p class="hero-sub">Royal in presence. Futuristic in execution. Eternal in identity. Built on Celestial Sovereignty, Royal Imperial poise, and Architectural Minimalism across every digital surface.</p>
+            </div>
+            <div class="hero-marker" aria-hidden="true">∞</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>The Seven Pillars of Cloud Dynasty</h2>
+              <span class="meta-line mono">Permanent Site &amp; Product Architecture</span>
+            </div>
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-num">01</div>
+                <div class="pillar-tag">The Entrance</div>
+                <h3>The Dynasty Begins</h3>
+                <p>Hero section, signature identity, sovereign emblem, primary statement, and powerful entrance experience.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">02</div>
+                <div class="pillar-tag">The Identity</div>
+                <h3>The DNA of a Dynasty</h3>
+                <p>Eternal, Celestial, Sovereign, and Intelligent — our philosophy, values, mission, vision, and founding identity.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">03</div>
+                <div class="pillar-tag">The Empire</div>
+                <h3>The Ecosystem</h3>
+                <p>Interconnected divisions, ventures, reliability platforms, products, and creations including RuggedSync Field Layer.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">04</div>
+                <div class="pillar-tag">The Creation</div>
+                <h3>Ideas Into Reality</h3>
+                <p>Precision engineering, offline-first intelligence, architectural design, and disciplined execution.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">05</div>
+                <div class="pillar-tag">The Vision</div>
+                <h3>Beyond the Horizon</h3>
+                <p>The future has no ceiling — long-term ambitions, clarity, freedom, and limitless possibility.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">06</div>
+                <div class="pillar-tag">The Legacy</div>
+                <h3>Stories That Remain</h3>
+                <p>Milestones, verified engineering achievements, benchmarks, collaborations, and timeless craftsmanship.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">07</div>
+                <div class="pillar-tag">The Connection</div>
+                <h3>Enter the Dynasty</h3>
+                <p>Contact pathways, strategic partnerships, opportunities, channels, and the monumental wordmark footer.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>The Celestial Sovereignty Palette</h2>
+              <span class="meta-line">Gold: Prestige · Silver: Intelligence · Blue: Infinity</span>
+            </div>
+            <div class="swatch-grid">
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#030509;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Infinite Black</div><div class="swatch-hex">#030509</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#080F1D;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Midnight Navy</div><div class="swatch-hex">#080F1D</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#D9E0E8;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Cloud Silver</div><div class="swatch-hex">#D9E0E8</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#F4F3EF;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Eternal Ivory</div><div class="swatch-hex">#F4F3EF</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#AAB7C8;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Royal Platinum</div><div class="swatch-hex">#AAB7C8</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#C8A96B;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Dynasty Gold</div><div class="swatch-hex">#C8A96B</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#315D91;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Cosmic Blue</div><div class="swatch-hex">#315D91</div></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background:#6550A0;"></div>
+                <div class="swatch-meta"><div class="swatch-name">Nebula Violet</div><div class="swatch-hex">#6550A0</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Typography — The Dynasty Voice</h2>
+              <span class="meta-line mono">Five-Font Editorial System</span>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">PRIMARY HEADINGS · CORMORANT GARAMOND</div>
+              <div class="serif" style="font-size:32px;color:var(--cd-ivory);">Where Vision Becomes Legacy.</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">SECONDARY HEADINGS · INSTRUMENT SERIF</div>
+              <div class="display-serif" style="font-size:28px;font-style:italic;color:var(--cd-silver);">Born Beyond the Ordinary.</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">BODY TYPOGRAPHY · MANROPE</div>
+              <div style="font-size:15px;color:var(--cd-muted);">Modern, calm, legible engineering clarity engineered for long-duration focus.</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">NAVIGATION · SPACE GROTESK</div>
+              <div style="font-family:var(--cd-nav);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cd-platinum);">Entrance · Identity · Empire · Creation · Vision · Legacy</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">TECHNICAL LABELS · IBM PLEX MONO</div>
+              <div class="mono" style="font-size:12px;letter-spacing:0.14em;color:var(--cd-gold);">SYSTEM_HEALTH: 100 · BEYOND_BOUNDARIES · BEYOND_TIME</div>
+            </div>
+          </div>
+
+          <div class="light-realm">
+            <div>
+              <div class="lr-kicker">A Different Dimension · 05</div>
+              <h2>Not everything extraordinary lives in darkness.</h2>
+              <div class="lr-italic">Some things are born in light.</div>
+              <p>A space dedicated to clarity, imagination, and the limitless possibilities of creation.</p>
+            </div>
+            <button type="button" class="btn-light-realm" data-goto-view="overview">Return to Operations &#8599;</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dynasty-footer">
+        <div class="footer-wordmark">Cloud Dynasty</div>
+        <div class="footer-manifesto">Built on Vision · United by Purpose · Defined by Infinity</div>
+        <div class="footer-sub">Beyond Boundaries. Beyond Time.</div>
+      </footer>
     </div>
-  </header>
+  </div>
 
-  <main class="grid">
-    <!-- Media -->
-    <section class="card">
-      <div class="sub">O08 · Media Queue</div>
-      <h2>Media Queueing</h2>
-      <p>Capture job photos offline. They queue durably and upload when connectivity returns.</p>
-      <input id="mediaJob" placeholder="Job ID" value="JOB-8842" />
-      <input id="mediaUri" placeholder="Local URI / filename" value="site-photo-01.jpg" />
-      <button class="btn primary" id="enqueueMedia">Enqueue Photo</button>
-      <div class="stat-row" id="mediaStats"></div>
-    </section>
+  <!-- Modal (Conflict Resolver / Confirmations / Version History) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalContent"></div>
+  </div>
 
-    <!-- Notes -->
-    <section class="card">
-      <div class="sub">Conflict-Proof · Vector Clocks</div>
-      <h2>Field Notes</h2>
-      <p>Unlimited version history. Concurrent edits detected and preserved.</p>
-      <input id="noteTitle" placeholder="Note title" value="HVAC Inspection" />
-      <textarea id="noteContent" placeholder="Note content">Compressor noise elevated. Filter dirty. Replaced filter, tested airflow.</textarea>
-      <button class="btn primary" id="createNote">Create Note</button>
-      <button class="btn" id="simConflict">Simulate Concurrent Edit</button>
-      <div class="stat-row" id="noteStats"></div>
-    </section>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-    <!-- Invoices -->
-    <section class="card">
-      <div class="sub">Never Retype</div>
-      <h2>Invoices &amp; Estimates</h2>
-      <p>Drafts auto-persist. Survive offline periods and app restarts without retyping.</p>
-      <input id="invCustomer" placeholder="Customer" value="Acme Industrial" />
-      <select id="invType">
-        <option value="invoice">Invoice</option>
-        <option value="estimate">Estimate</option>
-      </select>
-      <input id="invDesc" placeholder="Line description" value="Labor — diagnostic (2h)" />
-      <input id="invPrice" type="number" placeholder="Unit price" value="95" />
-      <button class="btn primary" id="createInv">Create Draft</button>
-      <button class="btn" id="addLine">Add Line Item</button>
-      <div class="stat-row" id="invStats"></div>
-    </section>
-
-    <!-- Health / Log -->
-    <section class="card" style="grid-column: 1 / -1;">
-      <div class="sub">System Health</div>
-      <h2>Orchestrator</h2>
-      <div id="healthPanel" class="stat-row"></div>
-      <div class="log" id="eventLog">Events will appear here…</div>
-    </section>
-  </main>
-
-  <footer>
-    CLOUD DYNASTY · RUGGEDSYNC FIELD LAYER · BEYOND BOUNDARIES. BEYOND TIME.
-  </footer>
-
-  <script type="module">
-    // Inline minimal RUGGEDSYNC for browser demo (mirrors src-js)
-    const generateId = (p = "rs") => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-    const now = () => Date.now();
-    const simpleChecksum = (d) => {
-      let h = 0;
-      const s = String(d);
-      for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
-      return `c${Math.abs(h).toString(16)}`;
-    };
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-    const mergeVC = (a, b) => {
-      const r = { ...a };
-      for (const [k, v] of Object.entries(b)) r[k] = Math.max(r[k] ?? 0, v);
-      return r;
-    };
-    const cmpVC = (a, b) => {
-      let ag = false, bg = false;
-      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-        if ((a[k] ?? 0) > (b[k] ?? 0)) ag = true;
-        if ((b[k] ?? 0) > (a[k] ?? 0)) bg = true;
-      }
-      if (ag && bg) return "concurrent";
-      if (ag) return "after";
-      if (bg) return "before";
-      return "equal";
-    };
-
-    class Store {
-      constructor() {
-        this.media = new Map(); this.notes = new Map();
-        this.invoices = new Map(); this.events = [];
-      }
-      async setMedia(i) { this.media.set(i.id, { ...i }); }
-      async getAllMedia(j) {
-        const a = [...this.media.values()];
-        return j ? a.filter(x => x.jobId === j) : a;
-      }
-      async setNote(n) { this.notes.set(n.id, { ...n, versions: [...n.versions] }); }
-      async getNote(id) { return this.notes.get(id) ?? null; }
-      async getAllNotes(j) {
-        const a = [...this.notes.values()];
-        return j ? a.filter(x => x.jobId === j) : a;
-      }
-      async setInvoice(i) { this.invoices.set(i.id, { ...i, lineItems: i.lineItems.map(l => ({ ...l })) }); }
-      async getInvoice(id) { return this.invoices.get(id) ?? null; }
-      async getAllInvoices(j) {
-        const a = [...this.invoices.values()];
-        return j ? a.filter(x => x.jobId === j) : a;
-      }
-      async appendEvent(e) { this.events.push(e); if (this.events.length > 200) this.events.shift(); }
-      async getEvents(n = 30) { return this.events.slice(-n); }
-    }
-
-    const store = new Store();
-    const deviceId = "demo-tablet-01";
-    const techId = "tech_field_07";
-    let connection = "online";
-    let lastNoteId = null;
-    let lastInvId = null;
-
-    async function enqueueMedia() {
-      const jobId = document.getElementById("mediaJob").value || "JOB-000";
-      const uri = document.getElementById("mediaUri").value || "photo.jpg";
-      const item = {
-        id: generateId("media"), jobId, localUri: uri, mimeType: "image/jpeg",
-        sizeBytes: 180000 + Math.floor(Math.random() * 50000),
-        checksum: simpleChecksum(uri), status: "queued",
-        createdAt: now(), updatedAt: now(), retryCount: 0, metadata: {}
-      };
-      await store.setMedia(item);
-      await store.appendEvent({ id: generateId("evt"), type: "media", entityId: item.id, action: "enqueued", timestamp: now(), success: true });
-      if (connection === "online") await processMedia();
-      refresh();
-    }
-
-    async function processMedia() {
-      const pending = (await store.getAllMedia()).filter(m => m.status === "queued" || m.status === "failed");
-      for (const item of pending) {
-        item.status = "uploading"; item.updatedAt = now();
-        await store.setMedia(item);
-        await sleep(40);
-        item.status = "uploaded";
-        item.remoteUrl = `https://cdn.clouddynasty.cloud/media/${item.id}`;
-        item.updatedAt = now();
-        await store.setMedia(item);
-        await store.appendEvent({ id: generateId("evt"), type: "media", entityId: item.id, action: "uploaded", timestamp: now(), success: true });
-      }
-    }
-
-    async function createNote() {
-      const title = document.getElementById("noteTitle").value;
-      const content = document.getElementById("noteContent").value;
-      const id = generateId("note");
-      const version = { versionId: generateId("nv"), content, authorId: techId, timestamp: now(), vectorClock: { [deviceId]: 1 } };
-      const note = { id, jobId: "JOB-8842", title, currentContent: content, status: "local", versions: [version], createdAt: now(), updatedAt: now() };
-      await store.setNote(note);
-      lastNoteId = id;
-      await store.appendEvent({ id: generateId("evt"), type: "note", entityId: id, action: "created", timestamp: now(), success: true });
-      refresh();
-    }
-
-    async function simConflict() {
-      if (!lastNoteId) {
-        await store.appendEvent({ id: generateId("evt"), type: "note", entityId: "ui", action: "notice", timestamp: now(), success: false, message: "Create a note first" });
-        refresh();
-        return;
-      }
-      const note = await store.getNote(lastNoteId);
-      // Local advance
-      const last = note.versions[note.versions.length - 1];
-      const nextClock = { ...last.vectorClock };
-      nextClock[deviceId] = (nextClock[deviceId] || 0) + 1;
-      note.versions.push({ versionId: generateId("nv"), content: note.currentContent + " [local edit]", authorId: techId, timestamp: now(), vectorClock: nextClock });
-      note.currentContent += " [local edit]";
-      // Remote concurrent
-      const remote = { versionId: generateId("nv"), content: "Remote concurrent edit from office", authorId: "office-tech", timestamp: now(), vectorClock: { "office-device": 1 } };
-      note.versions.push(remote);
-      note.conflictVersions = [note.versions[note.versions.length - 2], remote];
-      note.status = "conflict";
-      note.updatedAt = now();
-      await store.setNote(note);
-      await store.appendEvent({ id: generateId("evt"), type: "note", entityId: note.id, action: "conflict_detected", timestamp: now(), success: false, message: "Concurrent edit" });
-      refresh();
-    }
-
-    async function createInv() {
-      const customer = document.getElementById("invCustomer").value;
-      const type = document.getElementById("invType").value;
-      const desc = document.getElementById("invDesc").value;
-      const price = parseFloat(document.getElementById("invPrice").value) || 0;
-      const id = generateId("inv");
-      const lineItems = [{ id: generateId("li"), description: desc, quantity: 1, unitPrice: price }];
-      const base = { id, jobId: "JOB-8842", type, customerName: customer, lineItems, status: "draft", localVersion: 1, createdAt: now(), updatedAt: now() };
-      base.checksum = simpleChecksum(JSON.stringify(base));
-      await store.setInvoice(base);
-      lastInvId = id;
-      await store.appendEvent({ id: generateId("evt"), type: "invoice", entityId: id, action: "draft_created", timestamp: now(), success: true });
-      refresh();
-    }
-
-    async function addLine() {
-      if (!lastInvId) {
-        await store.appendEvent({ id: generateId("evt"), type: "invoice", entityId: "ui", action: "notice", timestamp: now(), success: false, message: "Create a draft first" });
-        refresh();
-        return;
-      }
-      const inv = await store.getInvoice(lastInvId);
-      const desc = document.getElementById("invDesc").value || "Additional line";
-      const price = parseFloat(document.getElementById("invPrice").value) || 50;
-      inv.lineItems.push({ id: generateId("li"), description: desc, quantity: 1, unitPrice: price });
-      inv.localVersion += 1;
-      inv.updatedAt = now();
-      inv.checksum = simpleChecksum(JSON.stringify({ jobId: inv.jobId, lineItems: inv.lineItems, localVersion: inv.localVersion }));
-      await store.setInvoice(inv);
-      refresh();
-    }
-
-    async function forceSync() {
-      if (connection !== "online") {
-        await store.appendEvent({ id: generateId("evt"), type: "system", entityId: "orchestrator", action: "sync_skipped", timestamp: now(), success: false, message: "Currently offline" });
-        refresh();
-        return;
-      }
-      await processMedia();
-      const notes = await store.getAllNotes();
-      for (const n of notes) {
-        if (n.status === "local" || n.status === "resolved") {
-          n.status = "synced"; n.lastSyncedAt = now();
-          await store.setNote(n);
-        }
-      }
-      const invs = await store.getAllInvoices();
-      for (const i of invs) {
-        if (i.status === "draft" || i.status === "pending_sync") {
-          i.status = "synced"; i.lastSyncedAt = now();
-          await store.setInvoice(i);
-        }
-      }
-      await store.appendEvent({ id: generateId("evt"), type: "system", entityId: "orchestrator", action: "sync_cycle_complete", timestamp: now(), success: true });
-      refresh();
-    }
-
-    function toggleConn() {
-      connection = connection === "online" ? "offline" : "online";
-      const badge = document.getElementById("connBadge");
-      badge.textContent = connection.toUpperCase();
-      badge.className = "badge " + connection;
-      if (connection === "online") forceSync();
-      else refresh();
-    }
-
-    async function refresh() {
-      const media = await store.getAllMedia();
-      const notes = await store.getAllNotes();
-      const invs = await store.getAllInvoices();
-      const events = await store.getEvents(25);
-
-      document.getElementById("mediaStats").innerHTML = `
-        <div class="stat"><strong>${media.filter(m=>m.status==="queued").length}</strong>Queued</div>
-        <div class="stat"><strong>${media.filter(m=>m.status==="uploaded").length}</strong>Uploaded</div>
-        <div class="stat"><strong>${media.filter(m=>m.status==="failed").length}</strong>Failed</div>`;
-
-      document.getElementById("noteStats").innerHTML = `
-        <div class="stat"><strong>${notes.length}</strong>Total</div>
-        <div class="stat"><strong>${notes.filter(n=>n.status==="local").length}</strong>Local</div>
-        <div class="stat"><strong>${notes.filter(n=>n.status==="conflict").length}</strong>Conflict</div>
-        <div class="stat"><strong>${notes.filter(n=>n.status==="synced").length}</strong>Synced</div>`;
-
-      document.getElementById("invStats").innerHTML = `
-        <div class="stat"><strong>${invs.length}</strong>Total</div>
-        <div class="stat"><strong>${invs.filter(i=>i.status==="draft").length}</strong>Draft</div>
-        <div class="stat"><strong>${invs.filter(i=>i.status==="synced").length}</strong>Synced</div>`;
-
-      document.getElementById("healthPanel").innerHTML = `
-        <div class="stat"><strong>${connection}</strong>Connection</div>
-        <div class="stat"><strong>${deviceId}</strong>Device</div>
-        <div class="stat"><strong>${techId}</strong>Tech</div>
-        <div class="stat"><strong>${media.length + notes.length + invs.length}</strong>Entities</div>`;
-
-      document.getElementById("eventLog").textContent = events
-        .map(e => `${new Date(e.timestamp).toISOString().slice(11,19)}  [${e.type}] ${e.action}  ${e.entityId.slice(0,18)}  ${e.success ? "OK" : "FAIL"}${e.message ? " — " + e.message : ""}`)
-        .join("\n") || "No events yet.";
-    }
-
-    document.getElementById("toggleConn").onclick = toggleConn;
-    document.getElementById("syncBtn").onclick = forceSync;
-    document.getElementById("healthBtn").onclick = refresh;
-    document.getElementById("enqueueMedia").onclick = enqueueMedia;
-    document.getElementById("createNote").onclick = createNote;
-    document.getElementById("simConflict").onclick = simConflict;
-    document.getElementById("createInv").onclick = createInv;
-    document.getElementById("addLine").onclick = addLine;
-
-    refresh();
-  </script>
+  <script src="/app.js"></script>
 </body>
 </html>

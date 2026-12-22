@@ -1,5 +1,5 @@
 /**
- * RUGGEDSYNC — Sync Orchestrator
+ * RUGGEDSYNC — Sync Orchestrator (Pure JS, v2.0.0)
  * Cloud Dynasty · Beyond Boundaries. Beyond Time.
  */
 const { MemoryStorageAdapter } = require("./storage");
@@ -24,6 +24,7 @@ class RuggedSync {
     this.notes = new NoteEngine(this.storage, this.config);
     this.invoices = new InvoiceEngine(this.storage, this.config);
     this.connection = "online";
+    this.strategy = { notes: "three-way", invoices: "local-prefer", media: "requeue" };
     this.autoSyncTimer = null;
     this.listeners = [];
   }
@@ -31,9 +32,7 @@ class RuggedSync {
   start() {
     if (this.autoSyncTimer) return;
     this.autoSyncTimer = setInterval(() => {
-      if (this.connection === "online") {
-        this.syncAll().catch(() => {});
-      }
+      if (this.connection !== "offline") this.syncAll().catch(() => {});
     }, this.config.autoSyncIntervalMs);
   }
 
@@ -47,15 +46,19 @@ class RuggedSync {
   setConnection(state) {
     const prev = this.connection;
     this.connection = state;
-    this.media.setOnline(state === "online");
+    this.media.setOnline(state !== "offline");
     this.listeners.forEach((fn) => fn(state));
-    if (prev !== "online" && state === "online") {
+    if (prev === "offline" && state !== "offline") {
       this.syncAll().catch(() => {});
     }
   }
 
   getConnection() {
     return this.connection;
+  }
+
+  setConflictStrategy(strategy) {
+    this.strategy = { ...this.strategy, ...strategy };
   }
 
   onConnectionChange(fn) {
@@ -66,8 +69,9 @@ class RuggedSync {
   }
 
   async syncAll() {
-    if (this.connection !== "online") {
+    if (this.connection === "offline") {
       return {
+        syncMode: "local-simulation",
         media: await this.media.getQueueStatus(),
         notesPending: (await this.notes.getPendingSync()).length,
         invoicesPending: (await this.invoices.getPendingSync()).length,
@@ -77,11 +81,11 @@ class RuggedSync {
     await this.media.processQueue();
     const pendingNotes = await this.notes.getPendingSync();
     for (const n of pendingNotes) {
-      if (n.status !== "conflict") await this.notes.markSynced(n.id);
+      if (n.status !== "conflict" && n.status !== "deleted") await this.notes.markSynced(n.id);
     }
     const pendingInv = await this.invoices.getPendingSync();
     for (const inv of pendingInv) {
-      if (inv.status !== "conflict") {
+      if (inv.status !== "conflict" && inv.status !== "finalized") {
         inv.status = "synced";
         inv.lastSyncedAt = now();
         await this.storage.setInvoice(inv);
@@ -94,9 +98,10 @@ class RuggedSync {
       action: "sync_cycle_complete",
       timestamp: now(),
       success: true,
-      message: `Notes: ${pendingNotes.length}, Invoices: ${pendingInv.length}`,
+      message: `Mode: local-simulation, Notes: ${pendingNotes.length}, Invoices: ${pendingInv.length}`,
     });
     return {
+      syncMode: "local-simulation",
       media: await this.media.getQueueStatus(),
       notesPending: (await this.notes.getPendingSync()).length,
       invoicesPending: (await this.invoices.getPendingSync()).length,
@@ -111,11 +116,12 @@ class RuggedSync {
     const events = await this.storage.getEvents(50);
     return {
       connection: this.connection,
+      syncMode: "local-simulation",
       deviceId: this.config.deviceId,
       techId: this.config.techId,
       media,
       notes: {
-        total: notes.length,
+        total: notes.filter((n) => n.status !== "deleted").length,
         local: notes.filter((n) => n.status === "local").length,
         conflict: notes.filter((n) => n.status === "conflict").length,
         synced: notes.filter((n) => n.status === "synced").length,

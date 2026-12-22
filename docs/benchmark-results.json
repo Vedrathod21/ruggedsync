@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-22T15:26:29.793Z",
+  "environment": {
+    "nodeVersion": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "unknown",
+    "cpuCount": 4,
+    "totalMemMB": 4096
+  },
+  "corpus": {
+    "mediaItems": 500,
+    "notes": 500,
+    "invoices": 500,
+    "totalRecords": 1500
+  },
+  "timings": {
+    "mediaEnqueue500Ms": 731.32,
+    "mediaDrain500Ms": 3.385,
+    "mediaUploaded": 500,
+    "mediaFailed": 0,
+    "mediaDeadLetter": 0,
+    "mediaThroughputPerSec": 147710,
+    "noteCreate500Ms": 13.715,
+    "invoiceCreate500Ms": 23.617,
+    "search50QueriesTotalMs": 820.291,
+    "searchAvgMs": 16.406,
+    "lastSearchTotal": 1000,
+    "invoiceCalc10kMs": 14.407,
+    "invoiceCalcPerSec": 694107,
+    "threeWayMerge1kMs": 8.863,
+    "threeWayMergeClean": true,
+    "pdfGen200Ms": 5.345,
+    "pdfAvgMs": 0.027,
+    "pdfSizeBytes": 1700,
+    "rateLimiter1500KeysMs": 36.662,
+    "rateLimiterPrunedAfterExpiry": 1500,
+    "healthEval1500EntitiesMs": 17.379,
+    "healthScore": 100
+  },
+  "memory": {
+    "heapStartMB": 4.79,
+    "heapEndMB": 12.98,
+    "heapDeltaMB": 8.19
+  },
+  "disclaimer": "Measured in-process on Node.js with MemoryStorageAdapter and stubbed uploadFn (no real network or disk I/O)."
+}

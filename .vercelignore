@@ -1,0 +1,15 @@
+# Exclude non-runtime files from Vercel deployment bundle
+tests
+tests-js
+scripts
+docs
+AUTHOR
+public/assets
+.github
+*.log
+.env
+.env.*
+!.env.example
+README.md
+FAQ.md
+CONTRIBUTING.md
